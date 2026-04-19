@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Chat IA 🤍</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: #f5f7fb;
+            color: #111;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            width: 400px;
+            margin-top: 40px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: #ffffff;
+            padding: 15px;
+            text-align: center;
+            font-weight: bold;
+            border-bottom: 1px solid #eee;
+        }
+
+        #chat {
+            height: 400px;
+            overflow-y: auto;
+            padding: 10px;
+            background: #fafafa;
+        }
+
+        .msg {
+            margin: 8px;
+            padding: 10px;
+            border-radius: 10px;
+            max-width: 80%;
+            font-size: 14px;
+        }
+
+        .user {
+            background: #dbeafe;
+            margin-left: auto;
+            text-align: right;
+        }
+
+        .bot {
+            background: #e5e7eb;
+        }
+
+        .input-box {
+            display: flex;
+            border-top: 1px solid #eee;
+        }
+
+        input {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            outline: none;
+        }
+
+        button {
+            padding: 12px;
+            border: none;
+            background: #3b82f6;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #2563eb;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">🤍 Chat IA blanc</div>
+
+    <div id="chat"></div>
+
+    <div class="input-box">
+        <input type="text" id="input" placeholder="Écris un message...">
+        <button onclick="send()">Envoyer</button>
+    </div>
+
+</div>
+
+<script>
+
+function addMsg(text, type){
+    let div = document.createElement("div");
+    div.className = "msg " + type;
+    div.innerText = text;
+    document.getElementById("chat").appendChild(div);
+    document.getElementById("chat").scrollTop = 999999;
+}
+
+function botReply(msg){
+    msg = msg.toLowerCase();
+
+    if(msg.includes("bonjour") || msg.includes("salut")){
+        return "👋 Bonjour ! Comment puis-je t'aider ?";
+    }
+
+    if(msg.includes("qui es tu")){
+        return "🤖 Je suis ton assistant intelligent version simple.";
+    }
+
+    if(msg.includes("anime") || msg.includes("manga")){
+        return "📚 J'aime Naruto, One Piece et Jujutsu Kaisen 🔥";
+    }
+
+    if(msg.includes("blague")){
+        return "😂 Pourquoi les plongeurs plongent-ils en arrière ? Parce que sinon ils tombent dans le bateau !";
+    }
+
+    if(msg.includes("merci")){
+        return "😊 Avec plaisir !";
+    }
+
+    return "🤔 Je n'ai pas compris, mais je peux apprendre !";
+}
+
+function send(){
+    let input = document.getElementById("input");
+    let text = input.value;
+
+    if(text === "") return;
+
+    addMsg(text, "user");
+    addMsg(botReply(text), "bot");
+
+    input.value = "";
+}
+
+</script>
+
+</body>
+</html>
